@@ -1,0 +1,76 @@
+services:
+  # Main Backend API
+  - type: web
+    name: scriptnova-backend
+    runtime: node
+    region: oregon
+    plan: free
+    buildCommand: npm install && npm run build && npx prisma generate && npx prisma migrate deploy
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8000
+      - key: DATABASE_URL
+        fromDatabase:
+          name: scriptnova-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: scriptnova-redis
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GMAIL_USER
+        sync: false
+      - key: GMAIL_PASS
+        sync: false
+      - key: CONTACT_TO_EMAIL
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+
+  # Email Worker (Background Service)
+  - type: worker
+    name: scriptnova-worker
+    runtime: node
+    region: oregon
+    plan: free
+    buildCommand: npm install && npm run build && npx prisma generate
+    startCommand: npm run start:worker
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: scriptnova-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: scriptnova-redis
+          property: connectionString
+      - key: GMAIL_USER
+        sync: false
+      - key: GMAIL_PASS
+        sync: false
+      - key: CONTACT_TO_EMAIL
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+
+databases:
+  - name: scriptnova-db
+    databaseName: scriptnova
+    user: scriptnova_user
+    plan: free
+    region: oregon
+
+services:
+  - type: redis
+    name: scriptnova-redis
+    plan: free
+    region: oregon
+    maxmemoryPolicy: noeviction
