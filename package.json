@@ -1,0 +1,59 @@
+{
+  "name": "scriptnova-backend",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test": "jest --coverage",
+    "lint": "eslint 'src/**/*.{ts,js}' --max-warnings=0 || true",
+    "format": "prettier --write 'src/**/*.{ts,js,json,md}' || true",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "prisma:dev:migrate": "prisma migrate dev",
+    "prisma:seed": "ts-node src/seed.ts",
+    "dev:worker": "ts-node-dev --respawn --transpile-only src/worker/emailWorker.ts",
+    "start:worker": "node dist/worker/emailWorker.js",
+    "docker:build": "docker build -t scriptnova-backend ."
+  },
+  "dependencies": {
+    "@prisma/client": "^5.1.1",
+    "bcrypt": "^5.1.0",
+    "bull": "^4.10.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "express-rate-limit": "^6.7.0",
+    "googleapis": "^121.0.0",
+    "ioredis": "^5.3.2",
+    "jsonwebtoken": "^9.0.0",
+    "nodemailer": "^6.9.3",
+    "zod": "^3.22.2"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^4.17.17",
+    "@types/jest": "^29.0.0",
+    "@types/jsonwebtoken": "^9.0.0",
+    "@types/nodemailer": "^7.0.4",
+    "@types/supertest": "^2.0.12",
+    "@typescript-eslint/eslint-plugin": "^5.59.0",
+    "@typescript-eslint/parser": "^5.59.0",
+    "eslint": "^8.19.0",
+    "eslint-config-prettier": "^8.5.0",
+    "eslint-plugin-prettier": "^4.2.1",
+    "jest": "^29.0.0",
+    "prettier": "^2.8.8",
+    "prisma": "^5.1.1",
+    "supertest": "^6.3.0",
+    "ts-jest": "^29.0.0",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.5.0"
+  },
+  "prisma": {
+    "schema": "./prisma/schema.prisma"
+  }
+}
